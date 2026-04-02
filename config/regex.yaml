@@ -1,0 +1,7 @@
+allowed_interview_types:
+  - POST-RAW
+  - PRE-RAW
+
+title_patterns:
+  - name: canonical
+    pattern: "^(?P<interview_type>POST-RAW|PRE-RAW)\\s*\\|\\s*(?P<interviewee_name>.+?)\\s+(?P<interview_date>\\d{2}\\.\\d{2}\\.\\d{2})$"

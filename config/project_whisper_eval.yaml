@@ -1,0 +1,74 @@
+playlist:
+  url: "https://youtube.com/playlist?list=PL-xjCdYF9aRj0ADAAwuaVefMcncmMbZSd&si=Y7OMCqMEOnKdgCOB"
+
+pipeline:
+  workflow_name: "whisper_eval"
+  transcript_mode: "force_whisper"
+  target_video_ids:
+    - "2vo1DlXSMh4"
+    - "AiQaonCpMdw"
+  whisper_model: "small.en"
+  enable_diarization: false
+  diarization_backend: "pyannote"
+  diarization_num_speakers: 2
+  diarization_workers: 1
+  hf_token_env: "HF_TOKEN"
+  captions_min_chars: 50
+  yt_dlp_ignore_config: true
+  yt_dlp_no_check_certificate: true
+  playlist_min_expected_videos: 500
+  cc_dedup_gap_s: 1.0
+  cc_dedup_jaccard: 0.9
+  cc_overlap_max_tokens: 32
+  cc_chunk_gap_s: 1.2
+  cc_chunk_max_seconds: 14
+  cc_chunk_max_words: 90
+  cc_chunk_max_chars: 700
+  whisper_merge_gap_s: 0.45
+  whisper_turn_gap_s: 1.0
+  whisper_chunk_max_seconds: 12
+  whisper_chunk_max_words: 80
+  whisper_prompt_max_words: 45
+  whisper_answer_min_words: 35
+  whisper_prompt_cues: []
+  qa_prompt_max_words: 35
+  qa_answer_min_words: 45
+  qa_confidence_min: 0.55
+  quality_min_score: 0.5
+  report_timestamped: true
+  report_dir: "exports/whisper_eval/reports"
+  qa_answer_starters:
+    - "yeah"
+    - "uh"
+    - "um"
+    - "i mean"
+    - "obviously"
+    - "well"
+    - "you know"
+    - "for sure"
+    - "definitely"
+  report_sample_size: 6
+  report_sample_seed: 42
+  report_outlier_limit: 10
+
+paths:
+  regex_config: "config/regex.yaml"
+  manifest_csv: "manifests/whisper_eval/videos.csv"
+  title_overrides: "overrides/title_overrides.csv"
+  qa_overrides: "overrides/qa_overrides.yaml"
+  state_db: "state/whisper_eval/pipeline.duckdb"
+  logs_dir: "state/whisper_eval/logs"
+  captions_dir: "data/whisper_eval/captions"
+  raw_audio_dir: "data/whisper_eval/raw"
+  transcripts_dir: "data/whisper_eval/transcripts"
+  processed_answers: "data/whisper_eval/processed/answers.parquet"
+  processed_metrics: "data/whisper_eval/processed/metrics.parquet"
+  exports_metrics: "exports/whisper_eval/metrics.json"
+  exports_index: "exports/whisper_eval/index.json"
+  exports_answers_dir: "exports/whisper_eval/answers"
+  exports_report_json: "exports/whisper_eval/report.json"
+  exports_report_md: "exports/whisper_eval/report.md"
+
+site_sync:
+  # Set this in an ignored local config before running sync_site.
+  destination: ""

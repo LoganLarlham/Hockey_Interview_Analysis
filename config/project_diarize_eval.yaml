@@ -1,0 +1,70 @@
+playlist:
+  url: "https://youtube.com/playlist?list=PL-xjCdYF9aRj0ADAAwuaVefMcncmMbZSd&si=Y7OMCqMEOnKdgCOB"
+
+pipeline:
+  workflow_name: "diarize_eval"
+  transcript_mode: "force_whisper"
+  target_video_ids:
+    - "2vo1DlXSMh4"
+    - "AiQaonCpMdw"
+  whisper_model: "small.en"
+  enable_diarization: true
+  diarization_backend: "pyannote"
+  diarization_num_speakers: 2
+  diarization_workers: 1
+  hf_token_env: "HF_TOKEN"
+  data_root: "data/diarize_eval"
+  exports_root: "exports/diarize_eval"
+  duckdb_path: "state/diarize_eval.duckdb"
+  report_dir: "exports/diarize_eval/reports"
+  report_timestamped: true
+  captions_min_chars: 50
+  yt_dlp_ignore_config: true
+  yt_dlp_no_check_certificate: true
+  playlist_min_expected_videos: 500
+  cc_overlap_max_tokens: 32
+  whisper_turn_gap_s: 1.0
+  turn_gap_s: 0.9
+  turn_min_overlap: 0.55
+  whisper_chunk_max_seconds: 10
+  whisper_chunk_max_words: 80
+  whisper_prompt_max_words: 45
+  whisper_answer_min_words: 25
+  qa_prompt_max_words: 35
+  qa_answer_min_words: 45
+  qa_confidence_min: 0.55
+  reporter_backchannel_max_words: 6
+  reporter_backchannel_max_s: 1.0
+  reporter_interrupt_max_words: 4
+  reporter_interrupt_max_s: 1.0
+  q_min_words: 6
+  q_score_threshold: 2
+  q_structural_follow_gap_s: 1.2
+  q_prompt_phrases:
+    - "take us through"
+    - "what did you see"
+    - "how important"
+    - "can you describe"
+    - "what was it like"
+    - "what can you say"
+  q_address_names_from_title: true
+  q_address_comma_bonus: true
+  pair_require_question: true
+  pair_min_answer_words: 25
+  pair_max_answer_words: 220
+  pair_max_answer_s: 80
+  needs_review_quality_min: 0.6
+  needs_review_invalid_pairs: 2
+  needs_review_invalid_rate: 0.25
+  metrics_min_valid_pairs_when_review: 2
+  quality_min_score: 0.5
+  report_sample_size: 6
+  report_sample_seed: 42
+  report_outlier_limit: 10
+
+paths:
+  logs_dir: "state/diarize_eval/logs"
+
+site_sync:
+  # Set this in an ignored local config before running sync_site.
+  destination: ""

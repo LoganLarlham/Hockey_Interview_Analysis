@@ -1,0 +1,102 @@
+playlist:
+  url: "https://youtube.com/playlist?list=PL-xjCdYF9aRj0ADAAwuaVefMcncmMbZSd&si=Y7OMCqMEOnKdgCOB"
+
+pipeline:
+  workflow_name: "cc_default"
+  transcript_mode: "prefer_cc"
+  target_video_ids: []
+  whisper_model: "small.en"
+  enable_diarization: false
+  diarization_backend: "pyannote"
+  diarization_num_speakers: 2
+  diarization_workers: 1
+  hf_token_env: "HF_TOKEN"
+  data_root: "data"
+  exports_root: "exports"
+  duckdb_path: "state/pipeline.duckdb"
+  captions_min_chars: 50
+  yt_dlp_ignore_config: true
+  yt_dlp_no_check_certificate: true
+  playlist_min_expected_videos: 500
+  cc_dedup_gap_s: 1.0
+  cc_dedup_jaccard: 0.9
+  cc_overlap_max_tokens: 32
+  cc_chunk_gap_s: 1.2
+  cc_chunk_max_seconds: 14
+  cc_chunk_max_words: 90
+  cc_chunk_max_chars: 700
+  whisper_merge_gap_s: 0.45
+  whisper_turn_gap_s: 1.0
+  whisper_chunk_max_seconds: 12
+  whisper_chunk_max_words: 80
+  whisper_prompt_max_words: 45
+  whisper_answer_min_words: 35
+  whisper_prompt_cues: []
+  dia_min_segment_s: 0.6
+  dia_merge_gap_s: 0.2
+  dia_aba_max_mid_s: 0.8
+  turn_gap_s: 0.9
+  turn_min_overlap: 0.55
+  reporter_backchannel_max_words: 6
+  reporter_backchannel_max_s: 1.0
+  reporter_interrupt_max_words: 4
+  reporter_interrupt_max_s: 1.0
+  q_min_words: 6
+  q_score_threshold: 2
+  q_prompt_phrases:
+    - "take us through"
+    - "what did you see"
+    - "how important"
+    - "can you describe"
+    - "what was it like"
+    - "what can you say"
+  q_address_names_from_title: true
+  q_address_comma_bonus: true
+  pair_require_question: true
+  pair_min_answer_words: 25
+  pair_max_answer_words: 180
+  pair_max_answer_s: 70
+  diarization_overlap_threshold: 0.35
+  diarization_interjection_max_words: 3
+  diarization_interjection_max_seconds: 0.8
+  qa_prompt_max_words: 35
+  qa_answer_min_words: 45
+  qa_confidence_min: 0.55
+  quality_min_score: 0.5
+  report_timestamped: true
+  report_dir: "exports/reports"
+  qa_answer_starters:
+    - "yeah"
+    - "uh"
+    - "um"
+    - "i mean"
+    - "obviously"
+    - "well"
+    - "you know"
+    - "for sure"
+    - "definitely"
+  report_sample_size: 6
+  report_sample_seed: 42
+  report_outlier_limit: 10
+
+paths:
+  regex_config: "config/regex.yaml"
+  manifest_csv: "manifests/videos.csv"
+  title_overrides: "overrides/title_overrides.csv"
+  qa_overrides: "overrides/qa_overrides.yaml"
+  state_db: "state/pipeline.duckdb"
+  logs_dir: "state/logs"
+  captions_dir: "data/captions"
+  raw_audio_dir: "data/raw"
+  transcripts_dir: "data/transcripts"
+  processed_answers: "data/processed/answers.parquet"
+  processed_metrics: "data/processed/metrics.parquet"
+  exports_metrics: "exports/metrics.json"
+  exports_index: "exports/index.json"
+  exports_answers_dir: "exports/answers"
+  exports_report_json: "exports/report.json"
+  exports_report_md: "exports/report.md"
+
+site_sync:
+  # Set this in an ignored local config before running sync_site.
+  destination: ""
